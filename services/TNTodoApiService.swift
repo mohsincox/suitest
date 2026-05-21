@@ -2,7 +2,7 @@ import Foundation
 
 final class TNTodoApiService {
     func getTodos() async -> AppResult<[TNTodoResponseBody]> {
-        guard let url = URLS.Todos.list else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Todos.list else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .get)
             guard let data = reply.data, reply.isSuccess else {
@@ -17,7 +17,7 @@ final class TNTodoApiService {
     }
 
     func createTodo(requestBody: TNCreateTodoRequestBody) async -> AppResult<TNTodoResponseBody> {
-        guard let url = URLS.Todos.list else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Todos.list else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .post, body: requestBody)
             guard let data = reply.data else {
@@ -36,7 +36,7 @@ final class TNTodoApiService {
     }
 
     func updateTodo(id: String, requestBody: TNUpdateTodoRequestBody) async -> AppResult<TNTodoResponseBody> {
-        guard let url = URLS.Todos.update(id: id) else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Todos.update(id: id) else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .put, body: requestBody)
             guard let data = reply.data else {
@@ -55,7 +55,7 @@ final class TNTodoApiService {
     }
 
     func deleteTodo(id: String) async -> AppResult<GenericResponseModel<EmptyResponse>> {
-        guard let url = URLS.Todos.delete(id: id) else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Todos.delete(id: id) else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .delete)
             guard let data = reply.data, reply.isSuccess else {
@@ -70,7 +70,7 @@ final class TNTodoApiService {
     }
 
     func reorderTodos(requestBody: TNReorderTodosRequestBody) async -> AppResult<GenericResponseModel<EmptyResponse>> {
-        guard let url = URLS.Todos.reorder else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Todos.reorder else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .put, body: requestBody)
             guard let data = reply.data, reply.isSuccess else {

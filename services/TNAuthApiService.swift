@@ -2,7 +2,7 @@ import Foundation
 
 final class TNAuthApiService {
     func login(requestBody: TNLoginRequestBody) async -> AppResult<TNAuthResponseBody> {
-        guard let url = URLS.Auth.login else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Auth.login else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .post, body: requestBody)
             guard let data = reply.data else {
@@ -22,7 +22,7 @@ final class TNAuthApiService {
     }
 
     func register(requestBody: TNRegisterRequestBody) async -> AppResult<TNAuthResponseBody> {
-        guard let url = URLS.Auth.register else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Auth.register else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .post, body: requestBody)
             guard let data = reply.data else {
@@ -41,7 +41,7 @@ final class TNAuthApiService {
     }
 
     func logout() async -> AppResult<EmptyResponse> {
-        guard let url = URLS.Auth.logout else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Auth.logout else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .post)
             guard reply.isSuccess else {
@@ -54,7 +54,7 @@ final class TNAuthApiService {
     }
 
     func getMe() async -> AppResult<TNUserResponseBody> {
-        guard let url = URLS.Auth.me else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Auth.me else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .get)
             guard let data = reply.data, reply.isSuccess else {

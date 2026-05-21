@@ -2,7 +2,7 @@ import Foundation
 
 final class TNPostApiService {
     func getPosts() async -> AppResult<[TNPostResponseBody]> {
-        guard let url = URLS.Posts.list else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Posts.list else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .get)
             guard let data = reply.data, reply.isSuccess else {
@@ -17,7 +17,7 @@ final class TNPostApiService {
     }
 
     func createPost(requestBody: TNCreatePostRequestBody) async -> AppResult<TNPostResponseBody> {
-        guard let url = URLS.Posts.list else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Posts.list else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .post, body: requestBody)
             guard let data = reply.data else {
@@ -36,7 +36,7 @@ final class TNPostApiService {
     }
 
     func updatePost(id: Int, requestBody: TNUpdatePostRequestBody) async -> AppResult<TNPostResponseBody> {
-        guard let url = URLS.Posts.update(id: id) else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Posts.update(id: id) else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .put, body: requestBody)
             guard let data = reply.data else {
@@ -55,7 +55,7 @@ final class TNPostApiService {
     }
 
     func deletePost(id: Int) async -> AppResult<GenericResponseModel<EmptyResponse>> {
-        guard let url = URLS.Posts.delete(id: id) else { return .failure(NetworkError.invalidURL) }
+        guard let url = TNAPIEndPoint.Posts.delete(id: id) else { return .failure(NetworkError.invalidURL) }
         do {
             let reply = try await GlobalAPIServiceManager.shared.request(url: url, method: .delete)
             guard let data = reply.data, reply.isSuccess else {
