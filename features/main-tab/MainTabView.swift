@@ -11,6 +11,12 @@ struct MainTabView: View {
 
             ProfileNavigationView()
                 .tabItem { Label("Profile", systemImage: "person.circle") }
+            
+            ContentsNavigationView()
+                .tabItem { Label("Contents", systemImage: "doc.plaintext") }
+            
+            TNBooksNavigationView()
+                .tabItem { Label("Books", systemImage: "person.circle") }
         }
     }
 }
