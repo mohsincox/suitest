@@ -10,10 +10,12 @@ import SwiftUI
 struct ContentsListView: View {
     @StateObject private var viewModel = ContentsListViewModel()
     @State private var showCreateForm = false
+    @EnvironmentObject private var appState: AppState
 
     var body: some View {
         VStack(spacing: .zero) {
             TNNavBar(title: "My Contents",
+                     leadingButtonAction: { appState.mainDestination = .tabBar },
                      trailingButtonTitle: "Add",
                      trailingButtonAction: { showCreateForm = true })
             content

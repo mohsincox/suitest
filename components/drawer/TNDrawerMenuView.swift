@@ -13,7 +13,9 @@ struct TNDrawerMenuView: View {
     private let items: [(TNDrawerMenuItem, String, String)] = [
         (.posts,   "Posts",   "doc.text"),
         (.todos,   "Todos",   "checklist"),
-        (.profile, "Profile", "person.circle")
+        (.profile, "Profile", "person.circle"),
+        (.contents, "Contents", "rectangle.stack"),
+        (.books,    "Books",    "books.vertical")
     ]
 
     var body: some View {

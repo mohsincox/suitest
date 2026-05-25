@@ -11,4 +11,6 @@ enum TNDrawerMenuItem: CaseIterable {
     case posts
     case todos
     case profile
+    case contents
+    case books
 }

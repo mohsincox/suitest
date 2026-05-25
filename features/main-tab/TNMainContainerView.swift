@@ -12,8 +12,8 @@ struct TNMainContainerView: View {
 
     var body: some View {
         ZStack(alignment: .leading) {
-            // Layer 1 — main content
-            MainTabView()
+            // Layer 1 — main content (switches based on destination)
+            mainContent
                 .disabled(appState.isDrawerOpen)
 
             // Layer 2 — dark overlay
@@ -33,6 +33,15 @@ struct TNMainContainerView: View {
             .animation(.easeInOut(duration: 0.25), value: appState.isDrawerOpen)
         }
     }
+    
+    @ViewBuilder
+    private var mainContent: some View {
+        switch appState.mainDestination {
+        case .tabBar:   MainTabView()
+        case .contents: ContentsNavigationView()
+        case .books:    TNBooksNavigationView()
+        }
+    }
 
     private func closeDrawer() {
         appState.isDrawerOpen = false
@@ -41,9 +50,19 @@ struct TNMainContainerView: View {
     private func handleMenuTap(_ item: TNDrawerMenuItem) {
         closeDrawer()
         switch item {
-        case .posts:   appState.selectedTab = 0
-        case .todos:   appState.selectedTab = 1
-        case .profile: appState.selectedTab = 2
+        case .posts:
+            appState.mainDestination = .tabBar
+            appState.selectedTab = 0
+        case .todos:
+            appState.mainDestination = .tabBar
+            appState.selectedTab = 1
+        case .profile:
+            appState.mainDestination = .tabBar
+            appState.selectedTab = 2
+        case .contents:
+            appState.mainDestination = .contents
+        case .books:
+            appState.mainDestination = .books
         }
     }
 }
