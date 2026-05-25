@@ -3,11 +3,13 @@ import SwiftUI
 struct TodosListView: View {
     @StateObject private var viewModel = TodosListViewModel()
     @State private var editMode: EditMode = .inactive
+    @EnvironmentObject private var appState: AppState
 
     var body: some View {
         VStack(spacing: .zero) {
             TNNavBar(
                 title: "Todos",
+                menuButtonAction: { appState.isDrawerOpen = true },
                 trailingButtonTitle: editMode == .active ? "Done" : "Edit",
                 trailingButtonAction: { editMode = editMode == .active ? .inactive : .active }
             )

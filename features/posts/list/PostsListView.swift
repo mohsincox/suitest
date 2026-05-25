@@ -3,10 +3,12 @@ import SwiftUI
 struct PostsListView: View {
     @StateObject private var viewModel = PostsListViewModel()
     @State private var showCreateForm = false
+    @EnvironmentObject private var appState: AppState
 
     var body: some View {
         VStack(spacing: .zero) {
             TNNavBar(title: "My Posts",
+                     menuButtonAction: { appState.isDrawerOpen = true },
                      trailingButtonTitle: "Add",
                      trailingButtonAction: { showCreateForm = true })
             content

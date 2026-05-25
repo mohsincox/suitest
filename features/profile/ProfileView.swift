@@ -7,7 +7,8 @@ struct ProfileView: View {
 
     var body: some View {
         VStack(spacing: .zero) {
-            TNNavBar(title: "Profile")
+            TNNavBar(title: "Profile",
+                     menuButtonAction: { appState.isDrawerOpen = true })
             content
         }
         .background(Color(.systemBackground))

@@ -2,6 +2,9 @@ import Foundation
 
 final class AppState: ObservableObject {
     @Published var isAuthenticated: Bool
+    @Published var isDrawerOpen: Bool = false
+    @Published var selectedTab: Int = 0
+
 
     init() {
         isAuthenticated = KeychainStorageManager.shared.get(.accessToken) != nil
